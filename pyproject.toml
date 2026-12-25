@@ -1,0 +1,15 @@
+[project]
+name = "myapp"
+version = "1.0.0"
+description = "Calculator"
+dependencies = [
+    "flet>=0.25.2",
+]
+
+[tool.flet]
+org = "com.pchm"
+product = "Calculator"
+copyright = "Copyright (C) 2026"
+
+[tool.flet.app]
+path = "."

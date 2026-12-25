@@ -1,0 +1,49 @@
+name: Build Flet Mobile App (Android & iOS)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+
+jobs:
+  build-android:
+    name: Build Android APK (Flet)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: "stable"
+      - name: Install Flet
+        run: pip install -r requirements.txt
+      - name: Build APK
+        run: flet build apk --yes --org com.pchm --project myapp --product "Calculator" --build-version 1.0.0
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: calculator-flet-android-apk
+          path: build/apk/*.apk
+
+  build-ios:
+    name: Build iOS IPA (Flet)
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: "stable"
+      - name: Install Flet
+        run: pip install -r requirements.txt
+      - name: Build iOS IPA
+        run: flet build ipa --yes --org com.pchm --project myapp --product "Calculator" --build-version 1.0.0
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: calculator-flet-ios-ipa
+          path: build/ipa/*
